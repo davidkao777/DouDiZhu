@@ -317,8 +317,8 @@ void Game::GameOver()
 
 	scene->ShowScene(hMainWnd);
 	if (IsPeopleWin)
-		MessageBox(hMainWnd, TEXT("恭喜，您获胜了！"), TEXT("游戏结束"), 0);
+		MessageBox(hMainWnd, TEXT("恭喜，您獲勝了！"), TEXT("遊戲結束"), 0);
 	else
-		MessageBox(hMainWnd, TEXT("很遗憾，您输了……"), TEXT("游戏结束"), 0);
+		MessageBox(hMainWnd, TEXT("很遺憾，您輸了……"), TEXT("遊戲結束"), 0);
 	GameStart();
 }
