@@ -121,7 +121,7 @@
     <ClInclude Include="cards.h" />
     <ClInclude Include="game.h" />
     <ClInclude Include="player.h" />
-    <ClInclude Include="resource.h" />
+    <ClInclude Include="Resource.h" />
     <ClInclude Include="scene.h" />
     <ClInclude Include="winmain.h" />
   </ItemGroup>
