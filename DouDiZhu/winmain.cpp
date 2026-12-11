@@ -18,7 +18,7 @@
 #include "scene.h"
 
 
-PTSTR szAppName = TEXT("斗地主");
+PTSTR szAppName = TEXT("鬥地主");
 PTSTR szDataFile = TEXT("data");
 LRESULT CALLBACK WndProc(HWND hwnd, UINT message, WPARAM wParam, LPARAM lParam);
 LRESULT CALLBACK ButtonProc(HWND hwnd, UINT message, WPARAM wParam, LPARAM lParam);
@@ -192,7 +192,7 @@ void ShowImage(HWND hwnd,HDC hdc, int number)
 	TCHAR name[20];
 	HBITMAP hbitmap;
 
-	GetWindowText(hwnd, name, sizeof(name));
+	GetWindowText(hwnd, (LPTSTR)name, sizeof(name)/sizeof(TCHAR));
 	hbitmap = LoadBitmap(GetModuleHandle(NULL), name);
 
 	hdcmem = CreateCompatibleDC(NULL);

@@ -227,7 +227,7 @@ void Scene::DrawComputerCards(void)
 	else{//否则，手牌反面显示，并标出剩余手牌数
 		SIZE size;
 		TCHAR szText[5];
-		HFONT hfont = CreateFont(72, 0, 0, 0, 0, 0, 0, 0, DEFAULT_CHARSET, 0, 0, 0, 0, TEXT("Calibri"));
+		HFONT hfont = CreateFont(72, 0, 0, 0, 0, 0, 0, 0, DEFAULT_CHARSET, 0, 0, 0, 0, TEXT("標楷體"));
 		HFONT oldfont = (HFONT)SelectObject(hdcScene, hfont);
 		COLORREF color = SetTextColor(hdcScene, RGB(255, 0, 128));
 		SetBkMode(hdcScene, TRANSPARENT);
@@ -355,7 +355,7 @@ void Scene::DrawChars()
 
 	switch (game->status){
 	case GETLANDLORD://叫地主阶段，显示是否叫地主及分数
-		hfont = CreateFont(28, 0, 0, 0, 0, 0, 0, 0, DEFAULT_CHARSET, 0, 0, 0, 0, TEXT("华文行楷"));
+		hfont = CreateFont(28, 0, 0, 0, 0, 0, 0, 0, DEFAULT_CHARSET, 0, 0, 0, 0, TEXT("標楷體"));
 		oldfont = (HFONT)SelectObject(hdcScene, hfont);
 		for (int i = game->questioned, j = game->callbegin; i > 0; --i, j = (j + 1) % 3){
 			int x, y;
@@ -386,14 +386,14 @@ void Scene::DrawChars()
 		SelectObject(hdcScene, oldfont);
 		DeleteObject(hfont);//下落
 	case NOTSTART://显示电脑和玩家字样
-		hfont = CreateFont(30, 0, 0, 0, 0, 0, 0, 0, DEFAULT_CHARSET, 0, 0, 0, 0, TEXT("华文新魏"));
+		hfont = CreateFont(30, 0, 0, 0, 0, 0, 0, 0, DEFAULT_CHARSET, 0, 0, 0, 0, TEXT("標楷體"));
 		oldfont = (HFONT)SelectObject(hdcScene, hfont);
 		textalign = SetTextAlign(hdcScene, TA_CENTER);
 
 		TextOut(hdcScene, 50, sceneSize.cy - cardSize.cy, szText,
 			wsprintf(szText, TEXT("%s"), TEXT("玩家")));
-		TextOut(hdcScene, sceneSize.cx - 50, 10, szText, wsprintf(szText, TEXT("%s"), TEXT("电脑")));
-		TextOut(hdcScene, 50, 10, szText, wsprintf(szText, TEXT("%s"), TEXT("电脑")));
+		TextOut(hdcScene, sceneSize.cx - 50, 10, szText, wsprintf(szText, TEXT("%s"), TEXT("電腦")));
+		TextOut(hdcScene, 50, 10, szText, wsprintf(szText, TEXT("%s"), TEXT("電腦")));
 
 		SetTextAlign(hdcScene, textalign);
 		SelectObject(hdcScene, oldfont);
@@ -403,21 +403,21 @@ void Scene::DrawChars()
 	case DISCARD:
 	case GAMEOVER:
 		//给地主发牌、出牌及游戏结束时显示分数、倍率、地主和农民
-		hfont = CreateFont(30, 0, 0, 0, 0, 0, 0, 0, DEFAULT_CHARSET, 0, 0, 0, 0, TEXT("华文新魏"));
+		hfont = CreateFont(30, 0, 0, 0, 0, 0, 0, 0, DEFAULT_CHARSET, 0, 0, 0, 0, TEXT("標楷體"));
 		oldfont = (HFONT)SelectObject(hdcScene, hfont);
 		textalign = SetTextAlign(hdcScene, TA_CENTER);
 
 		TextOut(hdcScene, 50, sceneSize.cy - cardSize.cy, szText,
 			wsprintf(szText, TEXT("%s"), game->landlord == game->player[0] ?
-			TEXT("地主") : TEXT("农民")));
+			TEXT("地主") : TEXT("農民")));
 		TextOut(hdcScene, sceneSize.cx - 50, 10, szText, wsprintf(szText, TEXT("%s"),
-			game->landlord == game->player[1] ? TEXT("地主") : TEXT("农民")));
+			game->landlord == game->player[1] ? TEXT("地主") : TEXT("農民")));
 		TextOut(hdcScene, 50, 10, szText, wsprintf(szText, TEXT("%s"),
-			game->landlord == game->player[2] ? TEXT("地主") : TEXT("农民")));
+			game->landlord == game->player[2] ? TEXT("地主") : TEXT("農民")));
 		SelectObject(hdcScene, oldfont);
 		DeleteObject(hfont);
 
-		hfont = CreateFont(20, 0, 0, 0, 0, 0, 0, 0, DEFAULT_CHARSET, 0, 0, 0, 0, TEXT("宋体"));
+		hfont = CreateFont(20, 0, 0, 0, 0, 0, 0, 0, DEFAULT_CHARSET, 0, 0, 0, 0, TEXT("標楷體"));
 		oldfont = (HFONT)SelectObject(hdcScene, hfont);
 
 		TextOut(hdcScene, sceneSize.cx / 2, 15 + cardSize.cy, szText,
@@ -429,7 +429,7 @@ void Scene::DrawChars()
 		break;
 	}
 
-	hfont = CreateFont(20, 0, 0, 0, 0, 0, 0, 0, DEFAULT_CHARSET, 0, 0, 0, 0, TEXT("宋体"));
+	hfont = CreateFont(20, 0, 0, 0, 0, 0, 0, 0, DEFAULT_CHARSET, 0, 0, 0, 0, TEXT("標楷體"));
 	oldfont = (HFONT)SelectObject(hdcScene, hfont);
 	textalign = SetTextAlign(hdcScene, TA_CENTER);
 	//各玩家分数

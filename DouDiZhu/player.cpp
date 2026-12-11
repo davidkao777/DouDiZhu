@@ -282,8 +282,9 @@ void Player::AnalyseSelection()
 //给定权值，从集合中查找相应0-53数字，然后从集合中删除并返回该数字；不存在或无效返回-1
 int Player::ValueToNum(set<int> &cardscopy, int value)
 {
-	if (value<3 || value>17 || cardscopy.empty())
-		throw runtime_error("Value not in set!");
+	if (value < 3 || value>17 || cardscopy.empty())
+		return -1;
+	//	throw runtime_error("Value not in set!");
 
 	if (value == 16 && cardscopy.find(52) != cardscopy.end()){
 		cardscopy.erase(52);
@@ -301,7 +302,8 @@ int Player::ValueToNum(set<int> &cardscopy, int value)
 			}
 
 		}
-		throw runtime_error("Value not in set!");
+		return -1;
+		//throw runtime_error("Value not in set!");
 	}
 }
 
@@ -600,7 +602,8 @@ void Player::DivideIntoGroups(void)
 	//单牌
 	for (auto mem : needanalyse){
 		if (mem.second != 1)
-			throw runtime_error("Still has singleness card");
+			break;
+		//	throw runtime_error("Still has singleness card");
 		CardGroup *c = new CardGroup(Single, mem.first);
 		c->AddNumber(ValueToNum(cardscopy, mem.first));
 		needanalyse[mem.first] = 0;
