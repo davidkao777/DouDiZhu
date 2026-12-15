@@ -109,14 +109,6 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="cardgroup.cpp" />
-    <ClCompile Include="cards.cpp" />
-    <ClCompile Include="game.cpp" />
-    <ClCompile Include="player.cpp" />
-    <ClCompile Include="scene.cpp" />
-    <ClCompile Include="winmain.cpp" />
-  </ItemGroup>
-  <ItemGroup>
     <ClInclude Include="cardgroup.h" />
     <ClInclude Include="cards.h" />
     <ClInclude Include="game.h" />
@@ -124,6 +116,14 @@
     <ClInclude Include="Resource.h" />
     <ClInclude Include="scene.h" />
     <ClInclude Include="winmain.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="cardgroup.cpp" />
+    <ClCompile Include="cards.cpp" />
+    <ClCompile Include="game.cpp" />
+    <ClCompile Include="player.cpp" />
+    <ClCompile Include="scene.cpp" />
+    <ClCompile Include="winmain.cpp" />
   </ItemGroup>
   <ItemGroup>
     <Image Include="res\background.bmp" />
