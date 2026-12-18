@@ -2,21 +2,21 @@
 
 
 
-//Ò»×éÅÆµÄ¿ÉÄÜÀàĞÍ
+//ä¸€çµ„ç‰Œçš„å¯èƒ½é ªå‹
 enum Type{
-	Unkown,//Î´Öª
-	Single,//µ¥ÕÅ
-	Double,//¶Ô×Ó
-	Three,//ÈıÌõ
-	SingleSeq,//µ¥Ë³
-	DoubleSeq,//Ë«Ë³
-	ThreeSeq,//ÈıË³
-	ThreePlus,//Èı´øÒ»£¨Ò»ÕÅ»òÒ»¶Ô£©
-	Airplane,//·É»ú
-	FourSeq,//ËÄ´ø¶ş£¨Á½ÕÅ»òÁ½¶Ô£©
-	Bomb,//Õ¨µ¯¡¢ÍõÕ¨
+	Unkown,//æœªçŸ¥
+	Single,//å–®å¼µ
+	Double,//å°å­
+	Three,//ä¸‰æ¢
+	SingleSeq,//å–®é †
+	DoubleSeq,//é›™é †
+	ThreeSeq,//ä¸‰é †
+	ThreePlus,//ä¸‰å¸¶ä¸€ï¼ˆä¸€å¼µæˆ–ä¸€å°ï¼‰
+	Airplane,//é£›æ©Ÿ
+	FourSeq,//å››å¸¶äºŒï¼ˆå…©å¼µæˆ–å…©å°ï¼‰
+	Bomb,//ç‚¸å½ˆã€ç‹ç‚¸
 };
-//ÅÆĞÍ½á¹¹
+//ç‰Œå‹çµæ§‹
 class CardGroup{
 	friend class Player;
 	friend class Game;
@@ -25,15 +25,15 @@ public:
 	CardGroup();
 	CardGroup(Type t, int v);
 	CardGroup& operator=(CardGroup &cg);
-	void AddNumber(int num);//Ìí¼Ó0-53±íÊ¾µÄÅÆÔªËØ
-	void DeleteNumber(int num);//È¥µôÒ»ÕÅÅÆ
-	void Clear(void);//ÖØÖÃ´Ë½á¹¹
-	//°Ñ0-53×ª»»³É3-17È¨Öµ£¬ÆäÖĞA£¨14£©¡¢2£¨15£©¡¢Ğ¡Íõ£¨16£©¡¢´óÍõ£¨17£©
+	void AddNumber(int num);//æ·»åŠ 0-53è¡¨ç¤ºçš„ç‰Œå…ƒç´ 
+	void DeleteNumber(int num);//å»æ‰ä¸€å¼µç‰Œ
+	void Clear(void);//é‡ç½®æ­¤çµæ§‹
+	//æŠŠ0-53è½‰æ›æˆ3-17æ¬Šå€¼ï¼Œå…¶ä¸­Aï¼ˆ14ï¼‰ã€2ï¼ˆ15ï¼‰ã€å°ç‹ï¼ˆ16ï¼‰ã€å¤§ç‹ï¼ˆ17ï¼‰
 	static int Translate(int num);
 private:
-	std::map<int, int> group;//3-17È¨Öµ¼¯ºÏ
-	std::set<int> cards;//0-53×é³ÉµÄ¼¯ºÏ£¬Ö÷ÒªÓÃÓÚ·½±ã»­ÃæÏÔÊ¾
-	Type type;//ÅÆĞÍÀàĞÍ£¨µ¥ÅÆ¡¢¶Ô×ÓµÈµÈ£©
-	int value;//È¨Öµ
-	int count;//´Ë½á¹¹ÔªËØÊıÁ¿£¨ÅÆÊıÁ¿£©
+	std::map<int, int> group;//3-17æ¬Šå€¼é›†åˆ
+	std::set<int> cards;//0-53çµ„æˆçš„é›†åˆï¼Œä¸»è¦ç”¨æ–¼æ–¹ä¾¿ç•«é¢é¡¯ç¤º
+	Type type;//ç‰Œå‹é¡å‹ï¼ˆå–®ç‰Œã€å°å­ç­‰ç­‰ï¼‰
+	int value;//æ¬Šå€¼
+	int count;//æ­¤çµæ§‹å…ƒç´ æ•¸é‡ï¼ˆç‰Œæ•¸é‡ï¼‰
 };

@@ -1,16 +1,16 @@
 /**************************************************************\
-ģ�飺
-	��Cards -> ������.exe
-�ļ���
+模塊：
+	類Cards -> 鬥地主.exe
+文件:
 	cards.cpp
-���ܣ�
-	��Ϸ������Ҫ���˿��࣬������ʾһ���˿ˡ�����ϴ�Ƽ����ƺ�����
-���ߣ�
-	�α���
-�޸���ʷ��
-	�޸���	�޸�ʱ��	�޸�����
+功能：
+	遊戲進行需要的撲克類，用來表示一副撲克。包含洗牌及發牌函數。
+作者：
+	宋保明
+修改歷史：
+	修改人	修改時間	修改內容
 	-------	-----------	-------------------------------
-	�α���	2014.12.5	����
+	宋保明	2014.12.5	創建
 \**************************************************************/
 
 #include <stdexcept>
@@ -23,16 +23,16 @@ using namespace std;
 Cards::Cards()
 {
 	for (int i = 0; i < 54; ++i)
-		cards[i] = i;//��ʼ��Ϊ0-53
-	RandCards();//ϴ��һ�β������ƶ�ʣ������
+		cards[i] = i;//初始化為0-53
+	RandCards();//洗牌一次並重置牌堆剩餘牌數
 	
 	return;
 }
-//ϴ��
+//洗牌
 void Cards::RandCards(void)
 {
-	default_random_engine e((unsigned)time(nullptr));//���������
-	uniform_int_distribution<unsigned> u(0, 53);//���ͷֲ�
+	default_random_engine e((unsigned)time(nullptr));//隨機數引擎
+	uniform_int_distribution<unsigned> u(0, 53);//整型分布
 
 	for (int i = 0; i < 54; i++){
 		int rand = u(e);
@@ -42,7 +42,7 @@ void Cards::RandCards(void)
 	
 	return;
 }
-//Ĩ��
+//抺牌
 int Cards::GetCard(void)
 {
 	if (!remain)

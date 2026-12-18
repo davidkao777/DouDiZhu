@@ -1,16 +1,16 @@
 /**************************************************************\
-Ä£¿é£º
-ÀàGame -> ¶·µØÖ÷.exe
-ÎÄ¼ş£º
+æ¨¡å¡Šï¼š
+é¡Game -> é¬¥åœ°ä¸».exe
+æ–‡ä»¶ï¼š
 game.cpp
-¹¦ÄÜ£º
-ÓÎÏ·Àà£¬¿ØÖÆÕû¸öÓÎÏ·µÄ½øĞĞ¡£°üº¬ÓÎÏ·½øĞĞ³ı½çÃæÒÔÍâµÄËùÓĞÔªËØ
-×÷Õß£º
-ËÎ±£Ã÷
-ĞŞ¸ÄÀúÊ·£º
-ĞŞ¸ÄÈË	ĞŞ¸ÄÊ±¼ä	ĞŞ¸ÄÄÚÈİ
+åŠŸèƒ½ï¼š
+éŠæˆ²ç±»ï¼Œæ§åˆ¶æ•´å€‹éŠæˆ²çš„é€²è¡Œã€‚åŒ…å«éŠæˆ²é€²è¡Œé™¤ç•Œé¢ä»¥å¤–çš„æ‰€æœ‰å…ƒç´ 
+ä½œè€…ï¼š
+å®‹ä¿æ˜
+ä¿®æ”¹æ­·å²ï¼š
+ä¿®æ”¹äºº	ä¿®æ”¹æ™‚é–“	ä¿®æ”¹å†…å®¹
 -------	-----------	-------------------------------
-ËÎ±£Ã÷	2014.12.5	´´½¨
+å®‹ä¿æ˜	2014.12.5	å‰µå»º
 \**************************************************************/
 
 #include <Windows.h>
@@ -52,7 +52,7 @@ Game::~Game()
 	for (int i = 0; i < 3; ++i)
 		delete player[i];
 }
-//³õÊ¼»¯Ïà¹Ø½á¹¹
+//åˆå§‹åŒ–ç›¸é—œçµæ§‹
 void Game::InitGame()
 {
 	landlord = curplayer = lastone = nullptr;
@@ -64,7 +64,7 @@ void Game::InitGame()
 	cardheap.RandCards();
 	status = GETLANDLORD;
 }
-//¿ªÊ¼ĞÂÓÎÏ·
+//é–‹å§‹æ–°éŠæˆ²
 void Game::GameStart()
 {
 	InitGame();
@@ -98,12 +98,12 @@ void Game::StorePlayerScore()
 		out << player[i]->score << "\n";
 }
 
-//»ñÈ¡ÓÎÏ·µÄµ±Ç°½ø¶È
+//ç²å–ç•¶å‰éŠæˆ²é€²åº¦ç‹€æ…‹
 Status Game::GetStatus()
 {
 	return status;
 }
-//»ñÈ¡µ±Ç°Íæ¼ÒµÄÉÏ¼Ò
+//ç²å–ç•¶å‰ç©å®¶çš„ä¸Šå®¶
 Player *Game::ProPlayer()
 {
 	int i;
@@ -113,12 +113,12 @@ Player *Game::ProPlayer()
 	}
 	return player[(i + 2) % 3];
 }
-//»ñÈ¡µ±Ç°Íæ¼ÒµÄÏÂ¼Ò
+//ç²å–ç•¶å‰ç©å®¶çš„ä¸‹å®¶
 Player *Game::NextPlayer()
 {
 	return player[NextPlayerNum()];
 }
-//µ±Ç°Íæ¼ÒµÄÏÂ¼ÒÔÚÍæ¼ÒÖ¸ÕëÊı×éÖĞµÄÏÂ±ê
+//ç•¶å‰ç©å®¶çš„ä¸‹å®¶åœ¨ç©å®¶æŒ‡é‡æ•¸çµ„ä¸­çš„ä¸‹æ¨™
 int Game::NextPlayerNum(void)
 {
 	int i;
@@ -144,60 +144,60 @@ void Game::SendCard(void)
 	for (int i = 0; i < 3; ++i)
 		landlordcard[i] = cardheap.GetCard();
 }
-//½ĞµØÖ÷
+//å«åœ°ä¸»
 void Game::GetLandlord()
 {
 	int i = -1;
-	if (!questioned){//Ëæ»úÈ·¶¨¿ªÊ¼Ñ¯ÎÊµÄÍæ¼Ò
+	if (!questioned){//éš¨æ©Ÿç¢ºå®šé–‹å§‹è©¢å•çš„ç©å®¶
 		default_random_engine e((UINT)time(nullptr));
 		uniform_int_distribution<unsigned> u(0, 2);
 
 		callbegin = i = u(e);
 		status = GETLANDLORD;
 	}
-	else if (questioned == 3){//ËùÓĞÍæ¼Ò¶¼ÒÑÑ¯ÎÊ¹ı
-		if (lastone){//¸ø³ö·ÖÊı×î¸ßµÄÎªµØÖ÷
+	else if (questioned == 3){//æ‰€æœ‰ç©å®¶éƒ½å·²è©¢å•é
+		if (lastone){//çµ¦å‡ºåˆ†æ•¸æœ€é«˜çš„ç‚ºåœ°ä¸»
 			curplayer = landlord = lastone;
 			lastone = nullptr;
 		}
-		else{//Èô¾ùÎª½ĞÅÆ£¬ÖØĞÂ¿ªÊ¼ÓÎÏ·
+		else{//è‹¥å‡ç‚ºå«ç‰Œï¼Œé‡æ–°é–‹å§‹éŠæˆ²
 			status = NOTSTART;
 		}
 		scene->ShowScene(hMainWnd);
-		if (landlord)//µØÖ÷ÒÑ¾­È·¶¨£¬½øÈë¸øµØÖ÷·¢ÅÆ½×¶Î
+		if (landlord)//åœ°ä¸»å·²ç¶“ç¢ºå®šï¼Œé€²å…¥çµ¦åœ°ä¸»ç™¼ç‰Œéšæ®µ
 			status = SENDLANDLORDCARD;
 		SetTimer(hMainWnd, 1, 500, NULL);
 		return;
 	}
-	if (i == -1)//²»ÊÇµÚÒ»´ÎÑ¯ÎÊ£¬È·¶¨ÒªÑ¯ÎÊµÄÏÂ¼Ò
+	if (i == -1)//ä¸æ˜¯ç¬¬ä¸€æ¬¡è©¢å•ï¼Œç¢ºå®šè¦è©¢å•çš„ä¸‹å®¶
 		i = NextPlayerNum();
 
-	if (i == 0){//Ñ¯ÎÊµ½ÕæÈËÍæ¼Ò£¬ĞèÒªµÈ´ıÍæ¼Ò×ö³öÑ¡Ôñ
+	if (i == 0){//è©¢å•åˆ°çœŸäººç©å®¶ï¼Œéœ€è¦ç­‰å¾…ç©å®¶åšå‡ºé¸æ“‡
 		scene->ShowQuestionBtn();
 		curplayer = player[0];
 		return;
 	}
-	else{//·ñÔòÖ±½Óµ÷ÓÃÍæ¼ÒµÄAIº¯Êı
+	else{//å¦å‰‡ç›´æ¥èª¿ç”¨ç©å®¶çš„AIå‡½æ•¸
 		curplayer = player[i];
 		int result = curplayer->GetBaseScore(questioned, basescore);
 		callscore[i] = result;
-		if (result == 3){//¸ø³öÈı·Ö¾ÍÖ±½Óµ±µØÖ÷
+		if (result == 3){//çµ¦å‡ºä¸‰åˆ†å°±ç›´æ¥ç•¶åœ°ä¸»
 			basescore = result;
 			landlord = curplayer;
 			lastone = nullptr;
 		}
-		else if (result > basescore){//·ñÔò£¬¸ø³ö·ÖÊı´óÓÚÉÏ´Î¸ø·ÖÍæ¼Ò
+		else if (result > basescore){//å¦å‰‡ï¼Œçµ¦å‡ºåˆ†æ•¸å¤§æ–¼ä¸Šæ¬¡çµ¦åˆ†ç©å®¶
 			basescore = result;
-			lastone = curplayer;//¾Í°Ñ¸ÃÍæ¼Ò¼ÇÂ¼ÏÂÀ´
+			lastone = curplayer;//å°±æŠŠè©²ç©å®¶è¨˜éŒ„ä¸‹ä¾†
 		}
 		++questioned;
 		scene->ShowScene(hMainWnd);;
 	}
-	if (landlord)//µØÖ÷ÒÑÈ·¶¨£¬½øÈë·¢µØÖ÷ÅÆ½×¶Î
+	if (landlord)//åœ°ä¸»å·²ç¢ºå®šï¼Œé€²å…¥ç™¼åœ°ä¸»ç‰Œéšæ®µ
 		status = SENDLANDLORDCARD;
 	SetTimer(hMainWnd, 1, 500, NULL);
 }
-//ÉèÖÃÕæÈËÍæ¼Ò½ĞµØÖ÷µÄ·ÖÊı
+//è¨­ç½®çœŸäººç©å®¶å«åœ°ä¸»çš„åˆ†æ•¸
 void Game::SendScore(int result)
 {
 	callscore[0] = result;
@@ -216,65 +216,65 @@ void Game::SendScore(int result)
 		status = SENDLANDLORDCARD;
 	SetTimer(hMainWnd, 1, 500, NULL);
 }
-//·¢µØÖ÷ÅÆ
+//ç™¼åœ°ä¸»ç‰Œ
 void Game::SendLandlordCard()
 {
 	for (auto mem : landlordcard)
 		landlord->AddCard(mem);
-	scene->DrawBackground();//²úÉúÁËµØÖ÷£¬½«µØÖ÷ÅÆÕıÃæÏÔÊ¾
+	scene->DrawBackground();//ç”¢ç”Ÿäº†åœ°ä¸»ï¼Œå°‡åœ°ä¸»ç‰Œæ­£é¢é¡¯ç¤º
 	scene->ShowScene(hMainWnd);;
-	status = DISCARD;//µ±Ç°×´Ì¬Îª³öÅÆ½×¶Î
+	status = DISCARD;//ç•¶å‰ç‹€æ…‹ç‚ºå‡ºç‰Œéšæ®µ
 	SetTimer(hMainWnd, 1, 500, NULL);
 }
-//³öÅÆ
+//å‡ºç‰Œ
 void Game::Discard()
 {
-	if (lastone == curplayer){//¸ÃÍæ¼Ò³öÅÆÃ»ÈËÑ¹ËÀ£¬ĞÂÒ»ÂÖ³öÅÆ
+	if (lastone == curplayer){//è©²ç©å®¶å‡ºç‰Œæ²¡äººå£“æ­»ï¼Œæ–°ä¸€è¼ªå‡ºç‰Œ
 		lastone = nullptr;
-		for (int i = 0; i < 3; ++i){//Çå¿Õ³öÅÆÇø
+		for (int i = 0; i < 3; ++i){//æ¸…ç©ºå‡ºç‰Œå€
 			player[i]->discard.Clear();
 			player[i]->nodiscard = false;
 		}
 
 	}
-	else{//Çå¿Õµ±Ç°³öÅÆÍæ¼Ò³öÅÆÇø
+	else{//æ¸…ç©ºç•¶å‰å‡ºç‰Œç©å®¶å‡ºç‰Œå€
 		curplayer->discard.Clear();
 		curplayer->nodiscard = false;
 	}
 	scene->ShowScene(hMainWnd);
 
-	if (curplayer == player[0]){//µ±Ç°Íæ¼ÒÎªÈË
+	if (curplayer == player[0]){//ç•¶å‰ç©å®¶ç‚ºäºº
 		if (curplayer->selection.count &&
-			curplayer->HumanDiscard()){//Íæ¼ÒÒÑÑ¡ÅÆ²¢ÇÒ·ûºÏ¹æ¶¨
+			curplayer->HumanDiscard()){//ç©å®¶å·²é¸ç‰Œä¸¦ä¸”ç¬¦åˆè¦å®š
 			scene->HideDiscardBtn();
 			lastone = curplayer;
-			if (curplayer->discard.type == Bomb)//Èç¹û³öÅÆÎªÕ¨µ¯£¬Ôö¼Ó±¶ÂÊ
+			if (curplayer->discard.type == Bomb)//å¦‚æœå‡ºç‰Œç‚ºç‚¸å½ˆï¼Œå¢åŠ å€ç‡
 				++times;
 		}
-		else{//·ñÔò¼ÌĞøµÈ´ıÍæ¼ÒÑ¡ÅÆ
+		else{//å¦å‰‡ç¹¼çºŒç­‰å¾…ç©å®¶é¸ç‰Œ
 			scene->ShowScene(hMainWnd);
 			scene->ShowDiscardBtn();
 			return;
 		}
 
 	}
-	else{//µ±Ç°³öÅÆ·½ÎªµçÄÔ
+	else{//ç•¶å‰å‡ºç‰Œæ–¹ç‚ºé›»è…¦
 		curplayer->SelectCards();
 		if (curplayer->Discard())
 			lastone = curplayer;
-		if (curplayer->discard.type == Bomb)//Õ¨µ¯
+		if (curplayer->discard.type == Bomb)//ç‚¸å½ˆ
 			++times;
 	}
 	scene->ShowScene(hMainWnd);
 
-	if (lastone->cards.empty())//×îºó³öÅÆ·½ÒÑÎŞÊÖÅÆ
-		status = GAMEOVER;//ÓÎÏ·½áÊø
+	if (lastone->cards.empty())//æœ€å¾Œå‡ºç‰Œæ–¹å·²ç„¡æ‰‹ç‰Œ
+		status = GAMEOVER;//éŠæˆ²çµæŸ
 	else
-		curplayer = NextPlayer();//ÏÂ¼Ò¼ÌĞø³öÅÆ
+		curplayer = NextPlayer();//ä¸‹å®¶ç¹¼çºŒå‡ºç‰Œ
 
 	SetTimer(hMainWnd, 1, 500, NULL);
 }
-//³öÅÆÌáÊ¾
+//å‡ºç‰Œæç¤º
 void Game::Hint()
 {
 	player[0]->selection.Clear();
@@ -283,31 +283,31 @@ void Game::Hint()
 		PostMessage(scene->discand, WM_MYBUTTON, TRUE, 0);
 	InvalidateRect(hMainWnd, NULL, FALSE);
 }
-//¹ıÅÆ
+//éç‰Œ
 void Game::Pass()
 {
 	player[0]->Pass();
-	curplayer = NextPlayer();//ÏÂ¼Ò³öÅÆ
+	curplayer = NextPlayer();//ä¸‹å®¶å‡ºç‰Œ
 
 	scene->ShowScene(hMainWnd);
 	SetTimer(hMainWnd, 1, 500, NULL);
 }
 
-//ÓÎÏ·½áÊø
+//éŠæˆ²çµæŸ
 void Game::GameOver()
 {
 	int score = basescore * times;
 	bool IsPeopleWin = false;
 
-	curplayer = landlord;//°ÑµØÖ÷ÉèÎªµ±Ç°Íæ¼Ò£¬·½±ã»ñÈ¡ÉÏ¼ÒºÍÏÂ¼Ò
-	if (landlord->cards.size()){//Å©ÃñÊ¤Àû
+	curplayer = landlord;//æŠŠåœ°ä¸»è¨­ç‚ºç•¶å‰ç©å®¶ï¼Œæ–¹ä¾¿ç²å–ä¸Šå®¶å’Œä¸‹å®¶
+	if (landlord->cards.size()){//è¾²æ°‘å‹åˆ©
 		landlord->score -= score * 2;
 		ProPlayer()->score += score;
 		NextPlayer()->score += score;
 		if (player[0] != landlord)
 			IsPeopleWin = true;
 	}
-	else{//µØÖ÷Ê¤Àû
+	else{//åœ°ä¸»å‹åˆ©
 		landlord->score += score * 2;
 		ProPlayer()->score -= score;
 		NextPlayer()->score -= score;
@@ -317,8 +317,8 @@ void Game::GameOver()
 
 	scene->ShowScene(hMainWnd);
 	if (IsPeopleWin)
-		MessageBox(hMainWnd, TEXT("¹§Ï²£¬Äú«@„ÙÁË£¡"), TEXT("ß[‘ò½YÊø"), 0);
+		MessageBox(hMainWnd, TEXT("æ­å–œï¼Œæ‚¨ç²å‹äº†ï¼"), TEXT("éŠæˆ²çµæŸ"), 0);
 	else
-		MessageBox(hMainWnd, TEXT("ºÜßzº¶£¬Äúİ”ÁË¡­¡­"), TEXT("ß[‘ò½YÊø"), 0);
+		MessageBox(hMainWnd, TEXT("å¾ˆéºæ†¾ï¼Œæ‚¨è¼¸äº†â€¦â€¦"), TEXT("éŠæˆ²çµæŸ"), 0);
 	GameStart();
 }
