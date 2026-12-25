@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 
 //玩家類
 class Player{

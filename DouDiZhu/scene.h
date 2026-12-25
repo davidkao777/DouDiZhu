@@ -31,10 +31,10 @@ private:
 	Game *game;
 	HDC hdcScene;
 	HDC hdcBkg;
-	HDC hdcHumanCards;//ç•«ç©å®¶æ‰‹ç‰Œ
-	HDC hdcCards;//54å¼µç‰Œçš„æ­£é¢
-	HDC hdcCardBack;//ç‰ŒèƒŒé¢
-	HDC hdcNoDiscard;//â€œä¸å‡ºâ€å­—æ¨£
+	HDC hdcHumanCards;//µeª±®a¤âµP
+	HDC hdcCards;//54±iµPªº¥¿­±
+	HDC hdcCardBack;//µP­I­±
+	HDC hdcNoDiscard;//¡§¤£¥X¡¨¦r¼Ë
 	HBITMAP hbmScene;
 	HBITMAP hbmBkg;
 	HBITMAP hbmHumanCards;

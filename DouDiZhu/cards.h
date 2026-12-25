@@ -1,14 +1,14 @@
 #pragma once
 
-//ç™¼ç‰Œå †é¡ž
+//µoµP°ïÃþ
 class Cards{
 public:
 	Cards();
-	void RandCards(void);//æ´—ç‰Œ
-	int GetCard();//æŠ¹ç‰Œ
+	void RandCards(void);//¬~µP
+	int GetCard();//©ÙµP
 	int GetRemain(void){ return remain; };
 
 private:
-	int cards[54];//ç‰Œæ•¸çµ„
-	int remain;//å‰©é¤˜ç‰Œæ•¸
+	int cards[54];//µP¼Æ²Õ
+	int remain;//³Ñ¾lµP¼Æ
 };

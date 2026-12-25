@@ -7,11 +7,11 @@
 extern PTSTR szDataFile;
 
 enum Command{
-	No = 1,//ä¸å«åœ°ä¸»
-	Score1,//1åˆ†
-	Score2,//2åˆ†
-	Score3,//3åˆ†
-	Discard,//å‡ºç‰Œ
-	Pass,//ä¸å‡º
-	Hint//æç¤º
+	No = 1,//¤£¥s¦a¥D
+	Score1,//1¤À
+	Score2,//2¤À
+	Score3,//3¤À
+	Discard,//¥XµP
+	Pass,//¤£¥X
+	Hint//´£¥Ü
 };
